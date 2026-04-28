@@ -9,6 +9,9 @@ function canCastSpell(isSpellPrepared, hasScroll) {
   // TODO
 }
 
+function canCastSpell(isSpellPrepared, hasScroll) {
+  return isSpellPrepared || hasScroll;
+}
 /**
  * A creature is hidden from an observer if it is actively hiding
  * or if the observer is not aware of it.
@@ -20,6 +23,9 @@ function isHidden(hiding, aware) {
   // TODO
 }
 
+function isHidden(hiding, aware) {
+  return hiding || !aware;
+}
 /**
  * A strike hits if the attack value is greater than or equal
  * to the target's armor class (AC).
@@ -29,6 +35,10 @@ function isHidden(hiding, aware) {
  */
 function doesStrikeHit(attack, ac) {
   // TODO
+}
+
+function doesStrikeHit(attack, ac) {
+  return attack >= ac;
 }
 
 /**
@@ -42,6 +52,10 @@ function doesStrikeCrit(attack, ac) {
   // TODO
 }
 
+function doesStrikeCrit(attack, ac) {
+  return attack >= ac + 10;
+}
+
 /**
  * A creature can restore hit points (HP) by healing,
  * but its total HP cannot exceed its maximum HP.
@@ -52,6 +66,13 @@ function doesStrikeCrit(attack, ac) {
  */
 function heal(maxHp, currentHp, healAmount) {
   // TODO
+}
+
+function heal(maxHp, currentHp, healAmount) {
+  if (currentHp + healAmount > maxHp) {
+    return maxHp;
+  }
+  return currentHp + healAmount;
 }
 
 /**
@@ -74,6 +95,20 @@ function getProficiencyBonus(level, rank) {
   // TODO
 }
 
+function getProficiencyBonus(level, rank) {
+  if (rank === "untrained") {
+    return 0;
+  } else if (rank === "trained") {
+    return level + 2;
+  } else if (rank === "expert") {
+    return level + 4;
+  } else if (rank === "master") {
+    return level + 6;
+  } else {
+    return level + 8;
+  }
+}
+
 /**
  * A creature can get a bonus to its armor class (AC) by taking cover.
  * If the creature is behind an obstacle, it gets a +2 bonus to its AC,
@@ -86,6 +121,16 @@ function getProficiencyBonus(level, rank) {
  */
 function getCoverBonus(behindObstacle, takingCover) {
   // TODO
+}
+
+function getCoverBonus(behindObstacle, takingCover) {
+  if (!behindObstacle) {
+    return 0;
+  }
+  if (takingCover) {
+    return 4;
+  }
+  return 2;
 }
 
 /**
@@ -104,6 +149,20 @@ function getRemainingHp(maxHp, currentHp, damage) {
   // TODO
 }
 
+function getRemainingHp(maxHp, currentHp, damage) {
+  if (damage >= 2 * maxHp) {
+    return -1;
+  }
+
+  let remaining = currentHp - damage;
+
+  if (remaining <= 0) {
+    return 0;
+  }
+
+  return remaining;
+}
+
 /**
  * All creatures can see in bright light.
  * Creatures with low-light vision can also see in dim light.
@@ -116,6 +175,21 @@ function canSee(light, vision) {
   // TODO
 }
 
+function canSee(light, vision) {
+  if (vision === "dark") {
+    return true;
+  }
+
+  if (light === "bright") {
+    return true;
+  }
+
+  if (vision === "low-light" && light === "dim") {
+    return true;
+  }
+
+  return false;
+}
 /**
  * A strike deals damage if it hits, unless the strike is a critical hit,
  * in which case it deals double damage.
@@ -128,4 +202,131 @@ function canSee(light, vision) {
  */
 function getStrikeDamage(attack, ac, damage) {
   // TODO
+}
+
+function getStrikeDamage(attack, ac, damage) {
+  if (doesStrikeCrit(attack, ac)) {
+    return damage * 2;
+  }
+
+  if (doesStrikeHit(attack, ac)) {
+    return damage;
+  }
+
+  return 0;
+}
+
+
+
+
+
+----------------------------------------------------------
+
+function canCastSpell(isSpellPrepared, hasScroll) {
+  return isSpellPrepared || hasScroll;
+}
+
+function isHidden(hiding, aware) {
+  return hiding || !aware;
+}
+
+function doesStrikeHit(attack, ac) {
+  return attack >= ac;
+}
+
+function doesStrikeCrit(attack, ac) {
+  return attack >= ac + 10;
+}
+
+function heal(maxHp, currentHp, healAmount) {
+  if (currentHp + healAmount > maxHp) {
+    return maxHp;
+  }
+  return currentHp + healAmount;
+}
+
+function getProficiencyBonus(level, rank) {
+  if (rank === "untrained") {
+    return 0;
+  } else if (rank === "trained") {
+    return level + 2;
+  } else if (rank === "expert") {
+    return level + 4;
+  } else if (rank === "master") {
+    return level + 6;
+  } else {
+    return level + 8;
+  }
+}
+
+function getCoverBonus(behindObstacle, takingCover) {
+  if (!behindObstacle) {
+    return 0;
+  }
+  if (takingCover) {
+    return 4;
+  }
+  return 2;
+}
+
+function getRemainingHp(maxHp, currentHp, damage) {
+  if (damage >= 2 * maxHp) {
+    return -1;
+  }
+
+  let remaining = currentHp - damage;
+
+  if (remaining <= 0) {
+    return 0;
+  }
+
+  return remaining;
+}
+
+function canSee(light, vision) {
+  if (vision === "dark") {
+    return true;
+  }
+
+  if (light === "bright") {
+    return true;
+  }
+
+  if (vision === "low-light" && light === "dim") {
+    return true;
+  }
+
+  return false;
+}
+
+function getStrikeDamage(attack, ac, damage) {
+  if (doesStrikeCrit(attack, ac)) {
+    return damage * 2;
+  }
+
+  if (doesStrikeHit(attack, ac)) {
+    return damage;
+  }
+
+  return 0;
+}
+
+
+
+/**
+ * A wizard can cast a spell if they have the spell prepared.
+ * They can also cast it from a scroll even if it is not prepared.
+ * @param {boolean} isSpellPrepared - whether the spell is prepared
+ * @param {boolean} hasScroll - whether the wizard has a scroll of the spell
+ * @returns {boolean} whether the wizard can cast the spell
+ * 
+ * 
+ * function canCastSpell (isSpellPrepared, hassScroll) 
+ * {
+ *     return isSpellPrepared || hasScroll; 
+ * 
+ * }
+ * 
+ * function canCastSpell(isSpellPrepared, hasScroll) {
+  return isSpellPrepared || hasScroll;
 }
